@@ -19,6 +19,7 @@
 package org.keycloak.protocol.oidc.grants.ciba.endpoints.request;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -147,10 +148,12 @@ public abstract class BackchannelAuthenticationEndpointRequestParser {
 
         extractAdditionalReqParams(request.additionalReqParams);
 
-        request.additionalReqParams.put("hash", getParameter("hash"));
-		    request.additionalReqParams.put("hashes", getParameter("hashes"));
-		    request.additionalReqParams.put("authorization_details", getParameter("authorization_details"));
-		    request.additionalReqParams.put("dtbs", getParameter("dtbs"));
+        for (String name : List.of("hash", "hashes", "authorization_details", "dtbs")) {
+            String value = getParameter(name);
+            if (value != null) {
+                request.additionalReqParams.put(name, value);
+            }
+        }
     }
 
     protected String getAndValidateParameter(String paramName) {
