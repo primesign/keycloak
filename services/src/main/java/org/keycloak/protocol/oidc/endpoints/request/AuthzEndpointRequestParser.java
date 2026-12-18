@@ -76,7 +76,7 @@ public abstract class AuthzEndpointRequestParser {
     /** Set of known protocol GET params not to be stored into additionalReqParams} */
     public static final Set<String> KNOWN_REQ_PARAMS = new HashSet<>();
     public static final Set<String> ADDITIONAL_REQ_PARAMS_MAX_SIZE_IGNORE = new HashSet<>();
-    static {
+	static {
         KNOWN_REQ_PARAMS.add(OIDCLoginProtocol.CLIENT_ID_PARAM);
         KNOWN_REQ_PARAMS.add(OIDCLoginProtocol.RESPONSE_TYPE_PARAM);
         KNOWN_REQ_PARAMS.add(OIDCLoginProtocol.RESPONSE_MODE_PARAM);
@@ -110,10 +110,10 @@ public abstract class AuthzEndpointRequestParser {
         KNOWN_REQ_PARAMS.add(OAuth2Constants.CLIENT_SECRET);
 
 		    // Ignore "hash" parameter for param size check, because more than 4 hashes get filtered by this check.
-	    ADDITIONAL_REQ_PARAMS_MAX_SIZE_IGNORE.add("hash");
-	    ADDITIONAL_REQ_PARAMS_MAX_SIZE_IGNORE.add("hashes");
-	    ADDITIONAL_REQ_PARAMS_MAX_SIZE_IGNORE.add("dtbs");
-	    ADDITIONAL_REQ_PARAMS_MAX_SIZE_IGNORE.add("authorization_details");
+				KNOWN_REQ_PARAMS.add("hash");
+				KNOWN_REQ_PARAMS.add("hashes");
+				KNOWN_REQ_PARAMS.add("dtbs");
+				KNOWN_REQ_PARAMS.add("authorization_details");
 
     }
 
